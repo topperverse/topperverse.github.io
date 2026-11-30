@@ -486,7 +486,7 @@ h1,h2,h3,h4,.subtitle,.setter-credit,.eyebrow,button:not(.clue-button),summary,.
 mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 
 
-</style><link rel="stylesheet" href="/assets/font-consistency.css?v=20261130-cube-frame1">
+</style><link rel="stylesheet" href="/assets/font-consistency.css?v=20261130-surface1">
 
 <!-- High-resolution browser icons and social sharing preview. -->
 <link rel="icon" type="image/png" sizes="192x192" href="/rubiks/icon-192.png">
@@ -1243,15 +1243,18 @@ if(document.fonts?.ready)document.fonts.ready.then(()=>{if(typeof mobileClueLayo
 
 function fitDesktopCube(){
  const layout=document.querySelector('body>.layout');
- if(layout){const room=innerHeight-layout.getBoundingClientRect().top-130-8;document.documentElement.style.setProperty('--desktop-grid-size',Math.max(400,Math.min(560,Math.floor(room)))+'px');}
-
- document.documentElement.style.setProperty('--desktop-actions-width',(document.querySelector('.clue-panel').getBoundingClientRect().width+8)+'px');
  const banner=$('selectedClue');
  let content=banner.querySelector('.cube-banner-text');
  if(!content){content=document.createElement('span');content.className='cube-banner-text';content.append(...banner.childNodes);banner.appendChild(content);}
  banner.style.fontSize='18px';
- // Keep normal clues compact; allow an unusually long clue room rather than shrinking its text.
- banner.style.setProperty('--desktop-cube-clue-height',Math.max(56,Math.ceil(content.getBoundingClientRect().height+12))+'px');
+ banner.style.setProperty('--desktop-cube-clue-height',Math.max(64,Math.ceil(content.getBoundingClientRect().height+22))+'px');
+ if(layout){
+  const chrome=Math.ceil(document.querySelector('.face-nav').getBoundingClientRect().height+banner.getBoundingClientRect().height+8);
+  document.documentElement.style.setProperty('--desktop-cube-chrome',chrome+'px');
+  const room=innerHeight-layout.getBoundingClientRect().top-chrome-8;
+  document.documentElement.style.setProperty('--desktop-grid-size',Math.max(490,Math.min(680,Math.floor(room)))+'px');
+ }
+ document.documentElement.style.setProperty('--desktop-actions-width',(document.querySelector('.clue-panel').getBoundingClientRect().width+8)+'px');
  draw();
 }
 

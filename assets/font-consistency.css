@@ -102,3 +102,11 @@
  body>.layout>.clue-panel>.clue-lists{position:relative;contain:paint;min-height:0;overflow:auto}
  body>.layout::after{content:"";position:absolute;inset:-4px;border:4px solid var(--ink);pointer-events:none;z-index:100;box-sizing:border-box}
 }
+
+/* Bounded desktop expansion for laptop and larger displays. */
+#cubeMenu>summary{background:var(--yellow)!important;color:var(--ink)!important;border-color:var(--ink)!important}
+@media screen and (min-width:861px){
+ body>.layout,body:has(>.layout)>header{width:clamp(1200px,calc(100vw - 80px),1440px);min-width:1200px;max-width:1440px}
+ body>.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(var(--desktop-grid-size) + var(--desktop-cube-chrome,140px))}
+ .puzzle-panel>#selectedClue{padding:7px 12px;min-height:var(--desktop-cube-clue-height,64px);height:var(--desktop-cube-clue-height,64px)}
+}
