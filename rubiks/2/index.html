@@ -546,6 +546,12 @@ h1,h2,h3,h4,.subtitle,.setter-credit,.eyebrow,button:not(.clue-button),summary,.
 .play-footer,.clue-panel .progress{display:none!important}
 
 mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
+
+/* Paint the lower panel edge above scrolling clue contents. */
+@media screen and (min-width:861px){
+ .clue-panel{position:relative;isolation:isolate;overflow:hidden}
+ .clue-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);z-index:30;pointer-events:none}
+}
 </style><link rel="stylesheet" href="/assets/font-consistency.css?v=20261125-no-status8">
 </head><body><header><div class="brand-title"><div class="brand-mark" aria-hidden="true"><i>1</i><i></i><i>2</i><i></i><i>3</i><i></i><i>4</i><i></i><i></i></div><div><span class="eyebrow">CRYPTIC'S ONLY FANS</span><h1>Crubik's Cube (2)</h1><p class="setter-credit">Set by Harry Topper</p><p class="subtitle">Puzzles 7–12, all in one. Set by Harry Topper.</p></div></div></header><main class="layout"><section class="puzzle-panel" aria-label="Puzzle cube"><nav class="face-nav" aria-label="Choose puzzle"><div id="faceButtons"></div><button id="previousPuzzle" type="button" aria-label="Previous puzzle side">&#8592;</button>
 <details id="cubeClues" class="cube-dropdown"><summary><span id="cubeClueLabel">Choose clue</span><span aria-hidden="true">&#8964;</span></summary><div id="cubeClueMenu" class="cube-popup" aria-label="Choose a clue"></div></details>
