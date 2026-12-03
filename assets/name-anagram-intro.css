@@ -1,0 +1,7 @@
+/* This layer exists only in the separate name-anagram experiment copies. */
+[data-name-anagram]{display:inline-block;position:relative;white-space:pre;vertical-align:baseline;visibility:hidden;font:inherit;letter-spacing:inherit}
+[data-name-anagram][data-intro-ready]{visibility:visible}
+.name-intro-original{opacity:0;font:inherit;letter-spacing:inherit}
+.name-intro-layer{position:absolute;inset:0;pointer-events:none;font:inherit;letter-spacing:inherit}
+.name-intro-glyph{position:absolute;left:0;top:0;display:block;white-space:pre;font:inherit;line-height:inherit;letter-spacing:inherit;will-change:transform;pointer-events:none}
+@media print{.name-intro-original{opacity:1}.name-intro-layer{display:none}[data-name-anagram]{visibility:visible}}
