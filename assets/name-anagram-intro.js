@@ -1,7 +1,7 @@
 (function(scope){
  'use strict';
  const SITE=['SCORN FLY IN SPY ACT','CLASSIFY NON-CRYPT','SPIN FALCONRY CYST','SLY SYNOPTIC FRANC','CANNY FOSSIL CRYPT'];
- const SETTER=['HER ARTY PROP','HAPPY TERROR','HER PRO PARTY','PARRY THE PRO','THY RARE PROP','PR PARTY HERO','PREP THY ROAR','HE TRY PRO RAP','HER TOP PARRY'];
+ const SETTER=['HER ARTY PROP','HAPPY TERROR','HER PRO PARTY','PARRY THE PRO','THY RARE PROP','PR PARTY HERO','PREP THY ROAR','HE TRY PRO RAP'];
  const DELAY=3000,DURATION=500;
  function titleCase(phrase){let index=0;return phrase.toLowerCase().replace(/[a-z]+/g,word=>{const first=index++===0;return word==='pr'?'PR':word==='the'&&!first?'the':word[0].toUpperCase()+word.slice(1);});}
  function letters(phrase){return [...phrase].filter(c=>/[a-z]/i.test(c)).map(c=>c.toUpperCase());}
