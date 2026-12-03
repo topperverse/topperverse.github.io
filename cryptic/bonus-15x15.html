@@ -534,7 +534,7 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
   <p id="anagramStatus" class="anagram-status" role="status" aria-live="polite"></p>
 </dialog>
 
-<script src="/assets/name-anagram-intro.js?v=20261204"></script>
+<script defer src="/assets/name-anagram-intro.js?v=20261204"></script>
 <script>
 function migratePuzzleStorage(oldLetters,oldStatus,newLetters,newStatus){try{if(localStorage.getItem(newLetters)===null&&localStorage.getItem(oldLetters)!==null){localStorage.setItem(newLetters,localStorage.getItem(oldLetters));const state=localStorage.getItem(oldStatus);if(state!==null)localStorage.setItem(newStatus,state)}}catch{}}
 migratePuzzleStorage('doms-cryptic-6-letters','doms-cryptic-6-status','doms-cryptic-bonus-letters','doms-cryptic-bonus-status');

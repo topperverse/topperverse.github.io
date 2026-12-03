@@ -1,5 +1,5 @@
-/* This layer exists only in the separate name-anagram experiment copies. */
-[data-name-anagram]{display:inline-block;position:relative;white-space:pre;vertical-align:baseline;visibility:hidden;font:inherit;letter-spacing:inherit}
+/* Shared heading anagram animation. Original headings remain visible before initialization. */
+[data-name-anagram]{display:inline-block;position:relative;white-space:pre;vertical-align:baseline;font:inherit;letter-spacing:inherit}
 [data-name-anagram][data-intro-ready]{visibility:visible}
 .name-intro-original{opacity:0;font:inherit;letter-spacing:inherit}
 .name-intro-layer{position:absolute;inset:0;pointer-events:none;font:inherit;letter-spacing:inherit}
