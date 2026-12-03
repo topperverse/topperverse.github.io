@@ -10,10 +10,17 @@
   const result=[];[...target].forEach((char,targetIndex)=>{if(!/[a-z]/i.test(char))return;const queue=available.get(char.toUpperCase());if(!queue?.length)throw Error('Anagram letter mismatch');result.push({sourceIndex:queue.shift(),targetIndex,char});});
   if([...available.values()].some(q=>q.length))throw Error('Unused anagram letters');return result;
  }
- const api={SITE,SETTER,titleCase,letters,permutation,DELAY,DURATION};
+ function nextAnagram(list,key,storage){
+  let previous;try{previous=storage?.getItem(key);}catch(_){}
+  const last=list.indexOf(previous),index=last<0?Math.floor(Math.random()*list.length):(last+1)%list.length;
+  try{storage?.setItem(key,list[index]);}catch(_){}
+  return list[index];
+ }
+ function cycleStorage(){try{const storage=scope.localStorage;const key='cryptic-name-intro-probe';storage.setItem(key,'1');storage.removeItem(key);return storage;}catch(_){try{return scope.sessionStorage;}catch(_){return null;}}}
+ const api={SITE,SETTER,titleCase,letters,permutation,nextAnagram,DELAY,DURATION};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  if(!scope.document)return;
- const document=scope.document,chosen={site:titleCase(SITE[Math.floor(Math.random()*SITE.length)]),setter:titleCase(SETTER[Math.floor(Math.random()*SETTER.length)])};
+ const document=scope.document,storage=cycleStorage(),chosen={site:titleCase(nextAnagram(SITE,'cryptic-name-intro-site-last',storage)),setter:titleCase(nextAnagram(SETTER,'cryptic-name-intro-setter-last',storage))};
  const states=[],pendingSetters=[],setterStates=[];let phase='waiting',timer;
  const canvas=document.createElement('canvas'),context=canvas.getContext('2d');
  function positions(text,font,tracking){context.font=font;return [...text].map((char,index)=>({char,x:context.measureText(text.slice(0,index)).width+index*tracking,width:context.measureText(char).width}));}
