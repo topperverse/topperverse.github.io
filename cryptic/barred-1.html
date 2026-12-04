@@ -561,6 +561,10 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 #solutionDialog .hint-slide .solution-key{margin:34px 0 12px!important;font:400 13px/1.5 var(--sans)!important}
 #solutionDialog .hint-slide>a{display:inline-block;font:400 12px/1.5 var(--sans)!important}
 </style>
+<style>
+#solutionDialog .hint-slide #solutionAnnotation{margin:8px 16px 0 20px!important;text-indent:0;font-weight:400}
+#solutionDialog #solutionAnnotation strong{font-weight:700}
+</style>
 </head>
 <body><main><div class="topbar"><div><h1><span data-name-anagram="site">Cryptic's Only Fans</span></h1><p class="setter-credit">Set by <span data-name-anagram="setter">Harry Topper</span></p><p class="subtitle">Friday 4 December 2026. Set by <span data-name-anagram="setter">Harry Topper</span>.</p></div><div class="toolbar" aria-label="Puzzle controls"><a class="button-link home-link" href="cryptics_only_fans.html">Return home</a><button id="checkPuzzleBtn" type="button">Check puzzle</button><button id="hintBtn" type="button" aria-haspopup="dialog" aria-controls="hintDialog">Get hint</button><button id="revealWordBtn" type="button">Reveal word</button><button id="clearBtn" type="button">Clear letters</button><button id="anagramBtn" type="button">Anagrammer</button><button id="hideHintsBtn" type="button" title="Hide and reset all revealed hints">Hide hints</button><button id="printBtn" type="button">Print</button></div><nav class="compact-mobile-bar" aria-label="Mobile puzzle controls">
   <div class="compact-clue-control">
@@ -959,11 +963,9 @@ function openAnnotatedSolution(){
  document.getElementById('solutionClue').replaceChildren(...clueNodes(getClueText(direction,number)));
  const text=getClueText(direction,number),definitions=parsingHints[direction][number].definition;
  const answer=document.createElement('strong');answer.textContent=data.displayAnswer;
- const nodes=[answer];
- if(definitions.length>1){
-  nodes.push(document.createTextNode(' [2 defs]'));
-  for(const definition of definitions)nodes.push(document.createTextNode(' = '),...solutionDefinitionNodes(definition,text));
- }else nodes.push(document.createTextNode(' = '),...solutionDefinitionNodes(definitions[0],text),document.createTextNode(' = ['+data.annotation+']'));
+ const nodes=[document.createTextNode('['+data.annotation+'] = '),answer,document.createTextNode(' (')];
+ definitions.forEach((definition,index)=>{if(index)nodes.push(document.createTextNode(' = '));nodes.push(...solutionDefinitionNodes(definition,text));});
+ nodes.push(document.createTextNode(')'));
  document.getElementById('solutionAnnotation').replaceChildren(...nodes);
  solutionDialog.showModal();document.getElementById('solutionClose').focus();
 }
