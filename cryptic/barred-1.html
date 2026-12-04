@@ -548,7 +548,8 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 </style>
 <style>
 .solution-annotation{font:500 clamp(17px,3.5vw,22px)/1.5 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
-.solution-key,.solution-dialog a{font:400 14px/1.5 var(--sans)}
+.solution-key{margin:28px 0 8px;font:400 11px/1.5 var(--sans)}
+.solution-dialog a{font:400 11px/1.5 var(--sans)}
 .solution-dialog a{color:inherit;text-underline-offset:3px}
 #solutionClose{position:relative;flex:0 0 38px;width:38px;height:38px;min-height:38px;padding:0;border:2px solid var(--ink);background:#fff;color:var(--ink)}
 #solutionClose span{position:absolute;inset:0;display:block}
@@ -596,7 +597,7 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 </dialog>
 <dialog id="solutionDialog" class="hint-dialog solution-dialog" aria-labelledby="solutionTitle" aria-describedby="solutionClue">
 <header class="hint-header"><h2 id="solutionTitle">Solution</h2><button id="solutionClose" class="hint-close" type="button" aria-label="Close solution"><span aria-hidden="true"></span></button></header>
-<p id="solutionClue" class="hint-clue"></p><section class="hint-slide"><p id="solutionAnnotation" class="solution-annotation"></p><p class="solution-key">* means anagram; &lt; means reversal. Lower-case text in round brackets marks letters omitted or not used.</p><a href="https://clueclinic.com/index.php/2017/02/22/annotation-cryptic-clues/" target="_blank" rel="noopener noreferrer">Clue Clinic’s guide to clue annotation</a></section></dialog>
+<p id="solutionClue" class="hint-clue"></p><section class="hint-slide"><p id="solutionAnnotation" class="solution-annotation"></p><p class="solution-key">* means anagram; &lt; means reversal. Bracketed, lower-case text is either deleted; not selected for use; or fodder in a hidden-word operation.</p><a href="https://clueclinic.com/index.php/2017/02/22/annotation-cryptic-clues/" target="_blank" rel="noopener noreferrer">Clue Clinic’s guide to clue annotation</a></section></dialog>
 <script defer src="/assets/name-anagram-intro.js?v=20261204"></script>
 <script>
 const puzzleMetadata={"date":"Friday 4 December 2026","featuredClueCredits":[]};
