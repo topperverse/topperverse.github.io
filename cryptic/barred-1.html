@@ -596,7 +596,7 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 </dialog>
 <dialog id="solutionDialog" class="hint-dialog solution-dialog" aria-labelledby="solutionTitle" aria-describedby="solutionClue">
 <header class="hint-header"><h2 id="solutionTitle">Solution</h2><button id="solutionClose" class="hint-close" type="button" aria-label="Close solution"><span aria-hidden="true"></span></button></header>
-<p id="solutionClue" class="hint-clue"></p><section class="hint-slide"><h3 id="solutionAnswer"></h3><p id="solutionAnnotation" class="solution-annotation"></p><p class="solution-key">* means anagram; &lt; means reversal. Lower-case text in round brackets marks letters omitted or not used.</p><a href="https://clueclinic.com/index.php/2017/02/22/annotation-cryptic-clues/" target="_blank" rel="noopener noreferrer">Clue Clinic’s guide to clue annotation</a></section></dialog>
+<p id="solutionClue" class="hint-clue"></p><section class="hint-slide"><p id="solutionAnnotation" class="solution-annotation"></p><p class="solution-key">* means anagram; &lt; means reversal. Lower-case text in round brackets marks letters omitted or not used.</p><a href="https://clueclinic.com/index.php/2017/02/22/annotation-cryptic-clues/" target="_blank" rel="noopener noreferrer">Clue Clinic’s guide to clue annotation</a></section></dialog>
 <script defer src="/assets/name-anagram-intro.js?v=20261204"></script>
 <script>
 const puzzleMetadata={"date":"Friday 4 December 2026","featuredClueCredits":[]};
@@ -619,7 +619,7 @@ function clueNodes(text) {
     return emphasis;
   });
 }
-function getClueText(dir,n){const clue=clueText[dir].find(([num])=>num===n);return clue?clue[1]:""}function setDirection(next){direction=next;acrossBtn?.setAttribute("aria-pressed",String(direction==="across"));downBtn?.setAttribute("aria-pressed",String(direction==="down"));highlight()}function getEntry(k,dir=direction){const ref=cellEntries.get(k);return ref&&ref[dir]?entries[dir].get(ref[dir]):null}function focusCell(k){const input=inputs.get(k);if(!input)return;currentKey=k;input.focus({preventScroll:true});if(!window.matchMedia("(max-width:860px)").matches)input.select();highlight()}function nextCell(k){const e=getEntry(k);if(!e)return k;return e[Math.min(e.indexOf(k)+1,e.length-1)]}function previousCell(k){const e=getEntry(k);if(!e)return k;return e[Math.max(e.indexOf(k)-1,0)]}function moveBy(dr,dc){const [r,c]=currentKey.split(",").map(Number),n=keyOf(r+dr,c+dc);if(inputs.has(n))focusCell(n)}function toggleDirection(k=currentKey){const ref=cellEntries.get(k);if(ref&&ref.across&&ref.down){setDirection(direction==="across"?"down":"across");focusCell(k)}}function updateSelectedClue(dir,n){const text=getClueText(dir,n);if(!text){selectedClue.hidden=true;return}const order=clueText[dir].findIndex(([number])=>number===n);const tone=["red","blue","yellow"][(order+(dir==="down"?2:0))%3],label=document.createElement("span");label.className="selected-clue-label";label.textContent=`${n}${dir==="across"?"A":"D"}.`;selectedClue.className=`selected-clue tone-${tone}`;selectedClue.replaceChildren(label,...clueNodes(text));selectedClue.hidden=false}
+function getClueText(dir,n){const clue=clueText[dir].find(([num])=>num===n);return clue?clue[1]:""}function setDirection(next){direction=next;acrossBtn?.setAttribute("aria-pressed",String(direction==="across"));downBtn?.setAttribute("aria-pressed",String(direction==="down"));highlight()}function getEntry(k,dir=direction){const ref=cellEntries.get(k);return ref&&ref[dir]?entries[dir].get(ref[dir]):null}function focusCell(k){const input=inputs.get(k);if(!input)return;currentKey=k;input.focus({preventScroll:true});if(!window.matchMedia("(max-width:860px)").matches)input.select();highlight()}function nextCell(k){const e=getEntry(k);if(!e)return k;return e[Math.min(e.indexOf(k)+1,e.length-1)]}function previousCell(k){const e=getEntry(k);if(!e)return k;return e[Math.max(e.indexOf(k)-1,0)]}function moveBy(dr,dc){const [r,c]=currentKey.split(",").map(Number),n=keyOf(r+dr,c+dc);if(inputs.has(n))focusCell(n)}function toggleDirection(k=currentKey){const ref=cellEntries.get(k);if(ref&&ref.across&&ref.down){setDirection(direction==="across"?"down":"across");focusCell(k)}}function updateSelectedClue(dir,n){const text=getClueText(dir,n);if(!text){selectedClue.hidden=true;return}const order=clueText[dir].findIndex(([number])=>number===n);const first=entries[dir].get(n)?.[0],tone=cells.get(first)?.dataset.numberTone||"red",label=document.createElement("span");label.className="selected-clue-label";label.textContent=`${n}${dir==="across"?"A":"D"}.`;selectedClue.className=`selected-clue tone-${tone}`;selectedClue.replaceChildren(label,...clueNodes(text));selectedClue.hidden=false}
 function highlight(){cells.forEach(c=>c.classList.remove("in-entry","is-current"));document.querySelectorAll(".active-clue").forEach(el=>el.classList.remove("active-clue"));const ref=cellEntries.get(currentKey);let dir=direction;if(ref&&!ref[dir]){setDirection(ref.across?"across":"down");return}const e=getEntry(currentKey,dir)||[currentKey];e.forEach(k=>cells.get(k)?.classList.add("in-entry"));cells.get(currentKey)?.classList.add("is-current");if(ref&&ref[dir]){document.querySelector(`[data-clue="${dir}-${ref[dir]}"]`)?.classList.add("active-clue");updateSelectedClue(dir,ref[dir])}else{selectedClue.hidden=true}}
 function checkCell(k,announce=true){const input=inputs.get(k),cell=cells.get(k),expected=solution.get(k);if(!input||!cell||!expected)return null;cell.classList.remove("is-correct","is-incorrect");input.removeAttribute("aria-invalid");if(!input.value){if(announce)setStatus("That square is empty.");return null}const ok=input.value.toUpperCase()===expected;cell.classList.add(ok?"is-correct":"is-incorrect");if(!ok)input.setAttribute("aria-invalid","true");if(announce)setStatus(ok?"Current square is correct.":"Current square is incorrect.");return ok}function revealWord(){const e=getEntry(currentKey);if(!e){setStatus("No word is selected.");return}e.forEach(k=>{const input=inputs.get(k),expected=solution.get(k);if(input&&expected){clearCheck(k);input.value=expected}});saveLetters();setStatus("Word revealed.");focusCell(currentKey)}function checkPuzzle(){
  let correct=0,cleared=0,empty=0;clearChecks();
@@ -931,14 +931,34 @@ function showParsingCategory(category, focus = false) {
 
 const solutionDialog=document.getElementById('solutionDialog');
 let solutionReturnKey=null;
+function solutionDefinitionNodes(item,text){
+ const nodes=[];let offset=0;
+ for(const [index,part]of text.split(/\*([^*]+)\*/).entries()){
+  for(const [start,end]of item.ranges||[item.range]){
+   const a=Math.max(start,offset),b=Math.min(end,offset+part.length);
+   if(a>=b)continue;
+   const fragment=part.slice(a-offset,b-offset);
+   if(index%2){const em=document.createElement('em');em.textContent=fragment;nodes.push(em);}
+   else nodes.push(document.createTextNode(fragment));
+  }
+  offset+=part.length;
+ }
+ return nodes;
+}
 function openAnnotatedSolution(){
  const number=cellEntries.get(currentKey)?.[direction],data=annotatedSolutions[direction]?.[number];
  if(!data)return;
  solutionReturnKey=currentKey;
  document.getElementById('solutionTitle').textContent=number+' '+(direction==='across'?'Across':'Down')+' · Solution';
  document.getElementById('solutionClue').replaceChildren(...clueNodes(getClueText(direction,number)));
- document.getElementById('solutionAnswer').textContent=data.displayAnswer;
- document.getElementById('solutionAnnotation').textContent=data.annotation;
+ const text=getClueText(direction,number),definitions=parsingHints[direction][number].definition;
+ const answer=document.createElement('strong');answer.textContent=data.displayAnswer;
+ const nodes=[answer];
+ if(definitions.length>1){
+  nodes.push(document.createTextNode(' [2 defs]'));
+  for(const definition of definitions)nodes.push(document.createTextNode(' = '),...solutionDefinitionNodes(definition,text));
+ }else nodes.push(document.createTextNode(' = '),...solutionDefinitionNodes(definitions[0],text),document.createTextNode(' = ['+data.annotation+']'));
+ document.getElementById('solutionAnnotation').replaceChildren(...nodes);
  solutionDialog.showModal();document.getElementById('solutionClose').focus();
 }
 document.getElementById('solutionClose').addEventListener('click',()=>solutionDialog.close());
