@@ -556,6 +556,11 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 #solutionClose span::before,#solutionClose span::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
 #solutionClose span::after{transform:translate(-50%,-50%) rotate(-45deg)}
 </style>
+<style>
+/* Keep the notation key subordinate to the solution, overriding shared dialog text rules. */
+#solutionDialog .hint-slide .solution-key{margin:34px 0 12px!important;font:400 13px/1.5 var(--sans)!important}
+#solutionDialog .hint-slide>a{display:inline-block;font:400 12px/1.5 var(--sans)!important}
+</style>
 </head>
 <body><main><div class="topbar"><div><h1><span data-name-anagram="site">Cryptic's Only Fans</span></h1><p class="setter-credit">Set by <span data-name-anagram="setter">Harry Topper</span></p><p class="subtitle">Friday 4 December 2026. Set by <span data-name-anagram="setter">Harry Topper</span>.</p></div><div class="toolbar" aria-label="Puzzle controls"><a class="button-link home-link" href="cryptics_only_fans.html">Return home</a><button id="checkPuzzleBtn" type="button">Check puzzle</button><button id="hintBtn" type="button" aria-haspopup="dialog" aria-controls="hintDialog">Get hint</button><button id="revealWordBtn" type="button">Reveal word</button><button id="clearBtn" type="button">Clear letters</button><button id="anagramBtn" type="button">Anagrammer</button><button id="hideHintsBtn" type="button" title="Hide and reset all revealed hints">Hide hints</button><button id="printBtn" type="button">Print</button></div><nav class="compact-mobile-bar" aria-label="Mobile puzzle controls">
   <div class="compact-clue-control">
