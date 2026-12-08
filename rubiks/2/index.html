@@ -1400,6 +1400,7 @@ function changeLetters(action,scope){
 }
 for(const [action,control]of [['check',check],['reveal',reveal],['clear',clear]]){
  for(const scope of cube&&action==='clear'?['square','word','puzzle','cube']:['square','word','puzzle']){
+  if(action==='clear'&&scope==='square')continue;
   const label=scope==='square'?'This square':scope==='word'?'This word':scope==='cube'?'Whole cube':'Whole puzzle';
   const item=button(label,()=>changeLetters(action,scope));item.dataset.scope=scope;control.menu.appendChild(item);
  }
