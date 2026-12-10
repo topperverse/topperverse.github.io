@@ -580,7 +580,11 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 #solutionClose span::after{transform:translate(-50%,-50%) rotate(-45deg)}
 </style>
 <link rel="canonical" href="https://harrytopper.com/rubiks/3/">
-</head><body><header><div class="brand-title"><div class="brand-mark" aria-hidden="true"><i>1</i><i></i><i>2</i><i></i><i>3</i><i></i><i>4</i><i></i><i></i></div><div><span class="eyebrow">CRYPTIC'S ONLY FANS</span><h1>Crubik's Cube (3)</h1><p class="setter-credit">Set by Harry Topper</p><p class="subtitle">Puzzles 13–18, all in one. Set by Harry Topper.</p></div></div></header><main class="layout"><section class="puzzle-panel" aria-label="Puzzle cube"><nav class="face-nav" aria-label="Choose puzzle"><div id="faceButtons"></div><button id="previousPuzzle" type="button" aria-label="Previous puzzle side">&#8592;</button>
+<style>
+.cube-featured-credits{margin:5px 0 0;font:400 13px/1.4 var(--sans);color:var(--ink)}
+.cube-menu-credit{grid-column:1/-1;margin:0 0 8px;padding:6px 4px;font:400 12px/1.4 var(--sans);color:var(--ink)}
+</style>
+</head><body><header><div class="brand-title"><div class="brand-mark" aria-hidden="true"><i>1</i><i></i><i>2</i><i></i><i>3</i><i></i><i>4</i><i></i><i></i></div><div><span class="eyebrow">CRYPTIC'S ONLY FANS</span><h1>Crubik's Cube (3)</h1><p class="setter-credit">Set by Harry Topper, ft. smbj, Heizenberg, Frank Interplay and Malty Snack.</p><p class="subtitle">Puzzles 13–18, all in one. Set by Harry Topper, ft. smbj, Heizenberg, Frank Interplay and Malty Snack.</p></div></div></header><main class="layout"><section class="puzzle-panel" aria-label="Puzzle cube"><nav class="face-nav" aria-label="Choose puzzle"><div id="faceButtons"></div><button id="previousPuzzle" type="button" aria-label="Previous puzzle side">&#8592;</button>
 <details id="cubeClues" class="cube-dropdown"><summary><span id="cubeClueLabel">Choose clue</span><span aria-hidden="true">&#8964;</span></summary><div id="cubeClueMenu" class="cube-popup" aria-label="Choose a clue"></div></details>
 <button id="nextPuzzle" type="button" aria-label="Next puzzle side">&#8594;</button>
 <details id="cubeMenu" class="cube-dropdown"><summary aria-label="Puzzle menu">&#8943;</summary><div id="cubeActions" class="cube-popup action-menu"></div></details>
@@ -1213,6 +1217,10 @@ $('previousPuzzle').onclick=()=>turnCube(-1);$('nextPuzzle').onclick=()=>turnCub
 function refreshCubeChooser(){
   const menu=$('cubeClueMenu');menu.replaceChildren();
   const current=currentEntry();
+  const puzzle=model.faces[selectedFace].puzzle,metadata=puzzle.metadata||cubePuzzleMetadata[puzzle.id]||{};
+  const detail=document.createElement('p');detail.className='cube-menu-credit';
+  detail.textContent='Puzzle '+puzzle.id+(metadata.date?'. '+metadata.date+'.':'')+(metadata.featuredClueCredits?.length?' '+metadata.featuredClueCredits.join(' '):'');
+  menu.appendChild(detail);
   $('cubeClueLabel').textContent='Side '+(model.faces[selectedFace].puzzle.id-12)+' · '+(current?current.number+(direction==='across'?'A':'D'):'Clues');
   for(const dir of ['across','down']){
     const heading=document.createElement('h3');heading.textContent=dir==='across'?'Across':'Down';menu.appendChild(heading);
