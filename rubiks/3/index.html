@@ -745,32 +745,49 @@ polygons.sort((a,b)=>a.z-b.z);for(const p of polygons){path(p.corners);let selec
 function snap(fi){dragView=false;dragFraming=0;animationId++;navigationTarget=null;navigationZoom=null;const f=model.faces[fi];view={n:f.n.slice(),u:f.u.slice(),v:f.v.slice()};setBusy(false);showFace(fi);$('tag').textContent='Side '+(19-f.puzzle.id);document.querySelectorAll('#faceButtons button').forEach(b=>{b.classList.toggle('active',+b.dataset.face===fi);b.classList.remove('travelling')});draw();}
 [...model.faces].sort((a,b)=>b.puzzle.id-a.puzzle.id).forEach(f=>{let fi=model.faces.indexOf(f),b=document.createElement('button');b.textContent='Side '+(19-f.puzzle.id);b.dataset.face=fi;b.onclick=()=>animateTo(fi);$('faceButtons').appendChild(b)});
 function rotate(a,axis,angle){let c=Math.cos(angle),s=Math.sin(angle);return add(add(mul(a,c),mul(cross(axis,a),s)),mul(axis,dot(axis,a)*(1-c)))}
-// Each ordered puzzle pair has its own orbit axis, banking and timing.
+// Shortest-path turns through a stable three-face corner view, with no full spins.
+function viewQuaternion(basis){
+ const m00=basis.u[0],m01=basis.v[0],m02=basis.n[0],m10=basis.u[1],m11=basis.v[1],m12=basis.n[1],m20=basis.u[2],m21=basis.v[2],m22=basis.n[2],trace=m00+m11+m22;let x,y,z,w;
+ if(trace>0){const s=Math.sqrt(trace+1)*2;w=s/4;x=(m21-m12)/s;y=(m02-m20)/s;z=(m10-m01)/s;}
+ else if(m00>m11&&m00>m22){const s=Math.sqrt(1+m00-m11-m22)*2;w=(m21-m12)/s;x=s/4;y=(m01+m10)/s;z=(m02+m20)/s;}
+ else if(m11>m22){const s=Math.sqrt(1+m11-m00-m22)*2;w=(m02-m20)/s;x=(m01+m10)/s;y=s/4;z=(m12+m21)/s;}
+ else{const s=Math.sqrt(1+m22-m00-m11)*2;w=(m10-m01)/s;x=(m02+m20)/s;y=(m12+m21)/s;z=s/4;}
+ const length=Math.hypot(x,y,z,w);return [x/length,y/length,z/length,w/length];
+}
+function blendView(a,b,t){
+ let cosine=a.reduce((s,v,i)=>s+v*b[i],0),end=b;if(cosine<0){cosine=-cosine;end=b.map(v=>-v);}
+ let q;if(cosine>.9995)q=a.map((v,i)=>v+(end[i]-v)*t);else{const angle=Math.acos(Math.min(1,cosine)),sine=Math.sin(angle);q=a.map((v,i)=>(v*Math.sin((1-t)*angle)+end[i]*Math.sin(t*angle))/sine);}
+ const length=Math.hypot(...q),[x,y,z,w]=q.map(v=>v/length);
+ return {u:[1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w)],v:[2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w)],n:[2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y)]};
+}
+function cornerView(start,target){
+ let best=null,score=-Infinity;
+ for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){const n=norm([x,y,z]);if(dot(n,target.n)<0)continue;const rank=dot(n,start.n)*3+dot(n,start.v)*.25+dot(n,target.v)*.25;if(rank>score){best=n;score=rank;}}
+ let up=add(start.v,target.v);if(Math.hypot(...up)<.1)up=target.v;
+ let projected=add(up,mul(best,-dot(up,best)));if(Math.hypot(...projected)<.01)projected=add(target.v,mul(best,-dot(target.v,best)));
+ const v=norm(projected),u=norm(cross(v,best));return {n:best,u,v:cross(best,u)};
+}
 function animateTo(fi,onArrive){
  if(dragView){const drawnScale=projectionScale();dragView=false;const fittedScale=projectionScale();navigationZoom=zoom;zoom*=drawnScale/Math.max(1e-9,fittedScale);}dragFraming=0;
- if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){if(navigationZoom!==null){zoom=navigationZoom;$('zoom').value=zoom}snap(fi);onArrive?.();return}
- const from=model.faces[navigationTarget??selectedFace].puzzle.id,to=model.faces[fi].puzzle.id,route=(from-13)*6+to-13;
- const target=model.faces[fi],start={n:view.n.slice(),u:view.u.slice(),v:view.v.slice()},initialZoom=zoom,endZoom=navigationZoom??zoom,token=++animationId;
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){if(navigationZoom!==null){zoom=navigationZoom;$('zoom').value=zoom}snap(fi);onArrive?.();return;}
+ const from=model.faces[navigationTarget??selectedFace].puzzle.id,to=model.faces[fi].puzzle.id,target=model.faces[fi],start={n:view.n.slice(),u:view.u.slice(),v:view.v.slice()},initialZoom=zoom,endZoom=navigationZoom??zoom,token=++animationId;
+ if(dot(start.n,target.n)>1-1e-9&&dot(start.v,target.v)>1-1e-9){zoom=endZoom;snap(fi);onArrive?.();return;}
  navigationZoom=endZoom;navigationTarget=fi;setBusy(true);
- const cosine=Math.max(-1,Math.min(1,dot(start.n,target.n))),angle=Math.acos(cosine),axis=angle<1e-7||Math.PI-angle<1e-7?start.u:norm(cross(start.n,target.n));
- const alignedUp=rotate(start.v,axis,angle),roll=Math.atan2(dot(cross(alignedUp,target.v),target.n),dot(alignedUp,target.v));
- const azimuth=(route+.5)*2.3999632297,elevation=.28+.055*(route%7),spinAxis=norm([Math.cos(azimuth),elevation,Math.sin(azimuth)]),bankAxis=norm(cross(spinAxis,Math.abs(spinAxis[1])<.9?[0,1,0]:[1,0,0]));
- const direction=(from+to)%2?1:-1,duration=3600+(route%5)*200,pullback=cubeMobile()?.46:.62,bank=.28+.045*(route%6);
- let began=null;
- $('tag').textContent=`Puzzle ${from} → ${to} · 3D transition`;
- $('status').textContent=`Turning to Puzzle ${to}…`;
+ const corner=cornerView(start,target),startQ=viewQuaternion(start),cornerQ=viewQuaternion(corner),targetQ=viewQuaternion(target),duration=4200;
+ const unitScale=cubeMobile()?Math.min(lastW,lastH)/11:Math.max(1,Math.min(lastW-28,lastH-28)/11)*.94;
+ const middleZoom=Math.min(initialZoom,endZoom,Math.max(.05,Math.min(lastW-24,lastH-24)/(11*Math.sqrt(3)*unitScale)*.98));
+ const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*t*(t*(t*6-15)+10);};let began=null;
+ $('tag').textContent='Turning to Side '+(19-to);$('status').textContent='';
  document.querySelectorAll('#faceButtons button').forEach(b=>b.classList.toggle('travelling',+b.dataset.face===fi));
  function frame(now){
-  if(token!==animationId)return;
-  if(began===null)began=now;
-  const t=Math.min(1,(now-began)/duration),e=t*t*t*(t*(t*6-15)+10),n=rotate(start.n,axis,angle*e),wave=Math.sin(Math.PI*e),bankAngle=bank*wave*Math.sin(Math.PI*e*(1+(route%3)*.5));
-  for(const k of ['n','u','v']){
-   let a=rotate(rotate(start[k],axis,angle*e),n,roll*e);
-   view[k]=rotate(rotate(a,spinAxis,direction*2*Math.PI*e),bankAxis,bankAngle);
-  }
-  orthogonal();zoom=(initialZoom+(endZoom-initialZoom)*e)*(1-pullback*(cubeMobile()?Math.sin(Math.PI*t)**2:Math.sin(Math.PI*t)));$('zoom').value=zoom;draw();
-  if(t<1)requestAnimationFrame(frame);
-  else{zoom=endZoom;$('zoom').value=zoom;snap(fi);status('');onArrive?.();}
+  if(token!==animationId)return;if(began===null)began=now;const t=Math.min(1,(now-began)/duration);
+  if(t<.45)view=blendView(startQ,cornerQ,ease((t-.08)/.37));else if(t<.55)view={n:corner.n.slice(),u:corner.u.slice(),v:corner.v.slice()};else view=blendView(cornerQ,targetQ,ease((t-.55)/.35));
+  orthogonal();zoom=t<.5?initialZoom+(middleZoom-initialZoom)*ease(t/.28):middleZoom+(endZoom-middleZoom)*ease((t-.72)/.28);
+  // The projected bounds cap also covers turns begun from a freely dragged angle.
+  const extentU=view.u.reduce((s,v)=>s+Math.abs(v),0),extentV=view.v.reduce((s,v)=>s+Math.abs(v),0);
+  const visibleZoom=Math.min(lastW/(11*extentU*unitScale),lastH/(11*extentV*unitScale));zoom=Math.min(zoom,visibleZoom);
+  $('zoom').value=zoom;draw();
+  if(t<1)requestAnimationFrame(frame);else{zoom=endZoom;$('zoom').value=zoom;snap(fi);status('');onArrive?.();}
  }
  requestAnimationFrame(frame);
 }
@@ -1663,6 +1680,8 @@ solutionDialog.addEventListener('close',()=>{focusTyping();});
 window.cubePlay.openSolution=openCubeSolution;
 </script>
 </body></html>
+
+
 
 
 
