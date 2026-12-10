@@ -665,7 +665,7 @@ function alignedFace(fi=selectedFace){let f=model.faces[fi];return navigationTar
 function status(message){$('status').textContent=message;}
 function focusTyping(){if(selectedRay<0)return;input.value='';input.setAttribute('aria-label',`Puzzle ${model.faces[selectedFace].puzzle.id}, row ${model.rays[selectedRay].r+1}, column ${model.rays[selectedRay].c+1}; ${direction}`);input.focus({preventScroll:true});}
 function refreshUI(){
- const f=model.faces[selectedFace],entry=currentEntry();$('puzzleTitle').textContent='Side '+(f.puzzle.id-12);const metadata=f.puzzle.metadata||cubePuzzleMetadata[f.puzzle.id]||{};$('cubePuzzleSubtitle').textContent='Puzzle '+f.puzzle.id+(metadata.date?'. '+metadata.date+'.':'');const featured=Array.isArray(metadata.featuredClueCredits)?metadata.featuredClueCredits:[];$('cubeFeaturedCredits').textContent=featured.join(' ');$('cubeFeaturedCredits').hidden=!featured.length;
+ const f=model.faces[selectedFace],entry=currentEntry();$('puzzleTitle').textContent='Side '+(19-f.puzzle.id);const metadata=f.puzzle.metadata||cubePuzzleMetadata[f.puzzle.id]||{};$('cubePuzzleSubtitle').textContent='Puzzle '+f.puzzle.id+(metadata.date?'. '+metadata.date+'.':'');const featured=Array.isArray(metadata.featuredClueCredits)?metadata.featuredClueCredits:[];$('cubeFeaturedCredits').textContent=featured.join(' ');$('cubeFeaturedCredits').hidden=!featured.length;
  $('acrossBtn')?.setAttribute('aria-pressed',String(direction==='across'));$('downBtn')?.setAttribute('aria-pressed',String(direction==='down'));
  const banner=$('selectedClue');banner.replaceChildren();if(entry){const label=document.createElement('span');label.className='label';label.textContent=entry.number+(direction==='across'?'A.':'D.');banner.append(label,document.createTextNode(entry.text));banner.className='selected-clue';banner.dataset.tone=String(entry.toneIndex);}else{banner.className='selected-clue';delete banner.dataset.tone;banner.textContent='Select a clue or square to begin.';}
  for(const [key,button] of clueButtons){const active=key===direction+':'+entry?.number;button.classList.toggle('active',active);button.setAttribute('aria-current',active?'true':'false');}
@@ -730,8 +730,8 @@ for(let i=0;i<V;i++){if(!visible(i))continue;let p=xyz(i).map(x=>x-5);model.face
 polygons.sort((a,b)=>a.z-b.z);for(const p of polygons){path(p.corners);let selected=p.label&&p.label.ri===selectedRay;const inWord=p.label&&p.label.face===selectedFace&&activeCells.has(p.label.ri);ctx.fillStyle=p.label?(selected?'#a3a3a3':inWord?'#c6c6c6':checks.get(p.label.ri)==='correct'?'#bcbcbc':'#fff'):sideColour(p.i,p.fi).hex;ctx.fill();ctx.strokeStyle='#050505';const border=Math.max(1.5,Math.min(2.5,projectionScale()*.07));ctx.lineWidth=border;ctx.stroke();if(p.label){let q=p.corners,a=q[0],b=q[1],d=q[3];ctx.save();ctx.transform((b[0]-a[0])/100,(b[1]-a[1])/100,(d[0]-a[0])/100,(d[1]-a[1])/100,a[0],a[1]);ctx.fillStyle='#07111a';if(values.has(p.label.ri)){ctx.font=cubeMobile()?'600 69px Arial, sans-serif':'700 69px "COF UI", monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(values.get(p.label.ri),50,57)}if(links.has(p.label.ri)){ctx.fillStyle='#e1251b';ctx.beginPath();ctx.arc(88,12,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#07111a'}const checked=checks.get(p.label.ri);if(checked){ctx.strokeStyle='#050505';ctx.lineWidth=3;if(checked==='correct')ctx.strokeRect(5,5,90,90);else{ctx.beginPath();ctx.moveTo(15,15);ctx.lineTo(85,85);ctx.moveTo(85,15);ctx.lineTo(15,85);ctx.stroke();}}if(p.label.number){ctx.font=cubeMobile()?'800 30px Arial, sans-serif':'700 30px "COF UI", monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(p.label.number,5,3)}ctx.restore();}}
 }
 
-function snap(fi){animationId++;navigationTarget=null;navigationZoom=null;const f=model.faces[fi];view={n:f.n.slice(),u:f.u.slice(),v:f.v.slice()};setBusy(false);showFace(fi);$('tag').textContent='Side '+(f.puzzle.id-12);document.querySelectorAll('#faceButtons button').forEach(b=>{b.classList.toggle('active',+b.dataset.face===fi);b.classList.remove('travelling')});draw();}
-[...model.faces].sort((a,b)=>a.puzzle.id-b.puzzle.id).forEach(f=>{let fi=model.faces.indexOf(f),b=document.createElement('button');b.textContent='Side '+(f.puzzle.id-12);b.dataset.face=fi;b.onclick=()=>animateTo(fi);$('faceButtons').appendChild(b)});
+function snap(fi){animationId++;navigationTarget=null;navigationZoom=null;const f=model.faces[fi];view={n:f.n.slice(),u:f.u.slice(),v:f.v.slice()};setBusy(false);showFace(fi);$('tag').textContent='Side '+(19-f.puzzle.id);document.querySelectorAll('#faceButtons button').forEach(b=>{b.classList.toggle('active',+b.dataset.face===fi);b.classList.remove('travelling')});draw();}
+[...model.faces].sort((a,b)=>b.puzzle.id-a.puzzle.id).forEach(f=>{let fi=model.faces.indexOf(f),b=document.createElement('button');b.textContent='Side '+(19-f.puzzle.id);b.dataset.face=fi;b.onclick=()=>animateTo(fi);$('faceButtons').appendChild(b)});
 function rotate(a,axis,angle){let c=Math.cos(angle),s=Math.sin(angle);return add(add(mul(a,c),mul(cross(axis,a),s)),mul(axis,dot(axis,a)*(1-c)))}
 // Each ordered puzzle pair has its own orbit axis, banking and timing.
 function animateTo(fi,onArrive){
@@ -763,7 +763,7 @@ function animateTo(fi,onArrive){
 }
 function cancelNavigation(){animationId++;setBusy(false);if(navigationZoom!==null){zoom=navigationZoom;$('zoom').value=zoom}navigationZoom=null;navigationTarget=null;document.querySelectorAll('#faceButtons button').forEach(b=>b.classList.remove('travelling'));}
 
-function animateNext(){const from=navigationTarget??selectedFace,id=model.faces[from].puzzle.id,next=(id-12)%6+13;animateTo(model.faces.findIndex(f=>f.puzzle.id===next));}
+function animateNext(){const from=navigationTarget??selectedFace,id=model.faces[from].puzzle.id,next=id===13?18:id-1;animateTo(model.faces.findIndex(f=>f.puzzle.id===next));}
 $('nextPuzzle').onclick=animateNext;
 // Snap on release within 14 degrees of a face normal, easing both aim and roll.
 function settle(){
@@ -795,7 +795,7 @@ for(const surface of [canvas,$('rotationZone')]){surface.onpointerdown=pointerDo
 function setZoom(z){cancelNavigation();zoom=Math.max(.5,Math.min(2,z));$('zoom').value=zoom;draw();}
 // Zoom gestures and controls are removed; animated side turns retain their own framing.
 $('linkedFace').onclick=()=>{let other=links.get(selectedRay)?.[0];if(other!==undefined)animateTo(model.rays[other].face,()=>activateCell(other,'across',true))};
-restoreProgress();saveProgress();snap(model.faces.findIndex(f=>f.puzzle.id===13));status('');new ResizeObserver(draw).observe($('stage'));
+restoreProgress();saveProgress();snap(model.faces.findIndex(f=>f.puzzle.id===18));status('');new ResizeObserver(draw).observe($('stage'));
 window.cubePlay={model,report,get values(){return values},get checks(){return checks},get selectedRay(){return selectedRay},get selectedFace(){return selectedFace},get direction(){return direction},entries,links,snap,animateTo,animateNext,activateCell,activateEntry,currentEntry,writeLetter,editLetters,erase,keyboard,revealWord,checkPuzzle,clearPuzzle,saveProgress,buildPrint,openHints,showHintSlide,pickCell,tapCell};
 
 // Classic HTML pages are the sole editable clue sources. This reader never runs
@@ -1201,7 +1201,7 @@ var cubeHintsReady=true;renderClues();refreshUI();window.cubePlay.openHints=open
 function cubeMobile(){return window.matchMedia('(max-width:860px)').matches;}
 function turnCube(delta){
   const from=navigationTarget??selectedFace,id=model.faces[from].puzzle.id;
-  const next=13+((id-13+delta+6)%6);
+  const next=13+((id-13-delta+6)%6);
   closeCubeMenus();animateTo(model.faces.findIndex(face=>face.puzzle.id===next));
 }
 const cubeMenu=$('cubeMenu'),cubeClues=$('cubeClues'),cubeActions=$('cubeActions');
@@ -1221,7 +1221,7 @@ function refreshCubeChooser(){
   const detail=document.createElement('p');detail.className='cube-menu-credit';
   detail.textContent='Puzzle '+puzzle.id+(metadata.date?'. '+metadata.date+'.':'')+(metadata.featuredClueCredits?.length?' '+metadata.featuredClueCredits.join(' '):'');
   menu.appendChild(detail);
-  $('cubeClueLabel').textContent='Side '+(model.faces[selectedFace].puzzle.id-12)+' · '+(current?current.number+(direction==='across'?'A':'D'):'Clues');
+  $('cubeClueLabel').textContent='Side '+(19-model.faces[selectedFace].puzzle.id)+' · '+(current?current.number+(direction==='across'?'A':'D'):'Clues');
   for(const dir of ['across','down']){
     const heading=document.createElement('h3');heading.textContent=dir==='across'?'Across':'Down';menu.appendChild(heading);
     for(const entry of entries[selectedFace][dir].values()){
@@ -1616,7 +1616,7 @@ function annotatedSolutionNodes(data){
 function openCubeSolution(){
  const entry=currentEntry(),puzzle=model.faces[selectedFace].puzzle;
  const data=entry&&puzzle.annotatedSolutions?.[entry.dir]?.[entry.number];if(!data||navigationTarget!==null)return;
- $('solutionTitle').textContent='Side '+(puzzle.id-12)+' · '+entry.number+' '+(entry.dir==='across'?'Across':'Down')+' · Solution';
+ $('solutionTitle').textContent='Side '+(19-puzzle.id)+' · '+entry.number+' '+(entry.dir==='across'?'Across':'Down')+' · Solution';
  $('solutionClue').replaceChildren(...anagramClueNodes(entry.text));
  const answer=document.createElement('strong');answer.textContent=data.displayAnswer;
  const definitions=puzzle.parsingHints[entry.dir][entry.number].definition;
