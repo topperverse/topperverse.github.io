@@ -541,7 +541,14 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 #solutionClose span::before,#solutionClose span::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
 #solutionClose span::after{transform:translate(-50%,-50%) rotate(-45deg)}
 </style>
-</head>
+<style>
+@media screen and (max-width:860px) and (orientation:portrait){
+ #selectedClue.selected-clue{display:block;overflow-y:auto;overscroll-behavior:contain;padding:6px 9px}
+ #selectedClue .clue-fit-text{display:block;margin-block:auto}
+ .topbar>div:first-child{width:min(100%,var(--mobile-grid-size,100%));margin-inline:auto;min-width:0}
+ .topbar h1{white-space:normal}
+}
+</style></head>
 <body><main><div class="topbar"><div><h1><span data-name-anagram="site">Cryptic's Only Fans</span> (Bonus 15x15 blocked)</h1><p class="setter-credit">Set by <span data-name-anagram="setter">Harry Topper</span></p><p class="subtitle">Saturday 26 December 2026. MyCrossword No 4,325. Set by <span data-name-anagram="setter">Harry Topper</span>.</p></div><div class="toolbar" aria-label="Puzzle controls"><a class="button-link home-link" href="cryptics_only_fans.html">Return home</a><button id="checkPuzzleBtn" type="button">Check puzzle</button><button id="hintBtn" type="button" aria-haspopup="dialog" aria-controls="hintDialog">Get hint</button><button id="revealWordBtn" type="button">Reveal word</button><button id="clearBtn" type="button">Clear letters</button><button id="anagramBtn" type="button">Anagrammer</button><button id="hideHintsBtn" type="button" title="Hide and reset all revealed hints">Hide hints</button><button id="printBtn" type="button">Print</button></div><nav class="compact-mobile-bar" aria-label="Mobile puzzle controls">
   <div class="compact-clue-control">
     <button id="compactPrevious" type="button" aria-label="Previous clue">&lt;</button>
@@ -1178,7 +1185,12 @@ function fitMobileClue(){
   const budget=mobilePuzzleMedia.matches?wrapper.clientHeight-status.getBoundingClientRect().height-2*gap:10000;
   const signature=[wrapper.clientWidth,budget,landscape].join(':');
   let width,boxHeight,base;
-  if(mobileClueLayout?.signature===signature){({width,boxHeight,base}=mobileClueLayout);}
+  if(mobilePuzzleMedia.matches && !landscape){
+    base=14;
+    const clueRoom=Math.min(106,Math.max(76,Math.round(budget*0.21)));
+    width=Math.max(1,Math.floor(Math.min(wrapper.clientWidth,budget-clueRoom)));
+    boxHeight=Math.max(clueRoom,Math.min(122,budget-width));
+  }else if(mobileClueLayout?.signature===signature){({width,boxHeight,base}=mobileClueLayout);}
   else{
   base=landscape?13:15;
   const probe=document.createElement('div');
@@ -1220,6 +1232,10 @@ function fitMobileClue(){
     document.documentElement.style.setProperty('--desktop-grid-size',Math.max(400,Math.min(560,Math.floor(room)))+'px');
   }
 
+  if(mobilePuzzleMedia.matches&&!landscape&&selectedClue.dataset.scrollClue!==selectedClue.textContent){
+    selectedClue.scrollTop=0;
+    selectedClue.dataset.scrollClue=selectedClue.textContent;
+  }
   let content=selectedClue.querySelector('.clue-fit-text');
   if(!content){content=document.createElement('span');content.className='clue-fit-text';content.append(...selectedClue.childNodes);selectedClue.append(content);}
   const max=Math.min(base+4,landscape?17:19);
