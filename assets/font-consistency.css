@@ -110,3 +110,41 @@
  body>.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:calc(var(--desktop-grid-size) + var(--desktop-cube-chrome,140px))}
  .puzzle-panel>#selectedClue{padding:7px 12px;min-height:var(--desktop-cube-clue-height,64px);height:var(--desktop-cube-clue-height,64px)}
 }
+
+/* The phone masthead and cell focus frame share the puzzle's actual layout boxes. */
+@media screen and (max-width:860px) {
+  body main:has(#grid.crossword) .topbar h1,
+  body:has(.puzzle-panel) > header .brand-title h1 {
+    font-size:0!important;
+    line-height:0!important;
+    letter-spacing:0!important;
+  }
+  body main:has(#grid.crossword) .topbar h1 > *,
+  body:has(.puzzle-panel) > header .brand-title .eyebrow {display:none!important}
+  body main:has(#grid.crossword) .topbar h1::after,
+  body:has(.puzzle-panel) > header .brand-title h1::after {
+    content:"Cryptic's Only Fans";
+    display:block;
+    font:inherit;
+    font-size:clamp(19px,5vw,26px);
+    line-height:1.12;
+  }
+  #grid.crossword:has(.block-black) .cell input {
+    position:absolute;
+    inset:0;
+    box-sizing:border-box;
+    border-radius:0;
+    margin:0;
+  }
+  #grid.crossword:has(.block-black) .cell input:focus {outline:none!important}
+  #grid.crossword:has(.block-black) .cell.is-current::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border:2px solid var(--ink,#050505);
+    border-radius:0;
+    box-sizing:border-box;
+    pointer-events:none;
+    z-index:3;
+  }
+}
