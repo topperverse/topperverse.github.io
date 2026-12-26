@@ -543,8 +543,8 @@ mark.parse-indicators{background:rgba(225,37,27,.16);color:inherit}
 </style>
 <style>
 @media screen and (max-width:860px) and (orientation:portrait){
- #selectedClue.selected-clue{display:block;overflow-y:auto;overscroll-behavior:contain;padding:6px 9px}
- #selectedClue .clue-fit-text{display:block;margin-block:auto}
+ #selectedClue.selected-clue{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:6px 9px}
+ #selectedClue .clue-fit-text{display:block;flex:none;margin-block:auto}
  .topbar>div:first-child{width:min(100%,var(--mobile-grid-size,100%));margin-inline:auto;min-width:0}
  .topbar h1{white-space:normal}
 }
